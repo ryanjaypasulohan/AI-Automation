@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Residences | Find Your Dream Home</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --text-color: #2d3748;
+            --bg-color: #f7fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #ffffff;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        form {
+            padding: 30px 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--primary-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+            background: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.15);
+        }
+
+        .phone-input-container {
+            display: flex;
+            gap: 8px;
+        }
+
+        .country-code {
+            width: 95px;
+            background-color: #edf2f7;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #2c7a7b;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: #718096;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="form-header">
+            <h1>Horizon Residences</h1>
+            <p>Inquire now to receive an instant AI assistant phone call with current unit pricing and payment structures.</p>
+        </div>
+
+        <form id="leadForm" action="https://whenever-delouse-revenue.ngrok-free.dev/webhook-test/129a8873-717e-42fc-9799-ef4e493cf2ff" method="POST">
+            
+            <div class="name-row">
+                <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="middleName">Middle Name <span style="font-weight: normal; color: #718096;">(Optional)</span></label>
+                    <input type="text" id="middleName" name="middleName" placeholder="Smith">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">Mobile Number</label>
+                <div class="phone-input-container">
+                    <select class="country-code" name="countryCode" id="countryCode" required>
+                        <option value="+1">+1 (US)</option>
+                        <option value="+63" selected>+63 (PH)</option>
+                        <option value="+44">+44 (UK)</option>
+                        <option value="+61">+61 (AU)</option>
+                    </select>
+                    <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="9171234567" pattern="[0-9]{9,10}" title="Please enter a valid mobile number without the leading 0" required>
+                </div>  
+            </div>
+             <div class="form-group full-width">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="moreDetails">More Details</label>
+                    <textarea type="text" id="moreDetails" name="moreDetails" placeholder="Please provide any additional information" rows="4"></textarea>
+                </div>
+
+
+            <div class="form-group">
+                <label for="address">Current Address</label>
+                <textarea id="address" name="address" placeholder="Unit, Street, Barangay, City, Province" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="budget">Target Property Budget</label>
+                <select id="budget" name="budget" required>
+                    <option value="" disabled selected>Select your budget range</option>
+                    <option value="Under ₱3M">Under ₱3,000,000 (Studio Units)</option>
+                    <option value="₱3M to ₱6M">₱3,000,000 - ₱6,000,000 (1-Bedroom)</option>
+                    <option value="₱6M to ₱10M">₱6,000,000 - ₱10,000,000 (2-Bedroom)</option>
+                    <option value="Above ₱10M">Above ₱10,000,000 (Luxury Penthouses)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Request Call Back</button>
+            
+            <p class="footer-note">By submitting, our AI voice representative will immediately dial your provided phone number.</p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('leadForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); // This critical line halts the browser redirection completely
+
+            const submitBtn = this.querySelector('.btn-submit');
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            // Collect data points
+            const formData = new FormData(this);
+            const data = {};
+            formData.forEach((value, key) => { data[key] = value });
+
+            // Format full phone structure perfectly for your AI agent
+            data['fullPhoneNumber'] = data['countryCode'] + data['phoneNumber'].replace(/^0+/, '');
+
+            try {
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'ngrok-skip-browser-warning': 'true',
+                        'bypass-tunnel-reminder': 'true'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert('Success! Your inquiry has been sent. Expect a call from our AI closer shortly!');
+                    this.reset();
+                } else {
+                    alert('Error: The server returned an operational error code.');
+                }
+            } catch (error) {
+                console.error('Submission Error:', error);
+                alert('Connection failure. Please double-check that n8n and ngrok are actively running.');
+            } finally {
+                submitBtn.textContent = 'Request Call Back';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

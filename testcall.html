@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Residences | Voice Terminal</title>
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-surface: #131c2e;
+            --accent: #0ea5e9;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg-base);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--bg-surface);
+            padding: 40px 32px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            border: 1px solid var(--border);
+        }
+
+        .brand {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            margin: 0 0 12px 0;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 32px 0;
+        }
+
+        .action-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+
+        .action-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.3);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-btn.active-call {
+            background: var(--danger);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+
+        .action-btn.active-call:hover {
+            background: #dc2626;
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .status-pill {
+            margin-top: 24px;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(30, 41, 59, 0.5);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .status-pill::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            display: inline-block;
+        }
+
+        .status-pill.connected {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+        .status-pill.connected::before {
+            background: var(--success);
+            box-shadow: 0 0 8px var(--success);
+        }
+
+        .status-pill.loading {
+            background: rgba(14, 165, 233, 0.1);
+            color: var(--accent);
+            border-color: rgba(14, 165, 233, 0.2);
+        }
+        .status-pill.loading::before {
+            background: var(--accent);
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand">Horizon Residences</div>
+        <h2>AI Voice Concierge</h2>
+        <p>Interact live with our property agent module. Verify backend data ingestion and prompt voice execution instantaneously.</p>
+        
+        <button id="callBtn" class="action-btn">Connect to Agent</button>
+        <br>
+        <div id="statusPill" class="status-pill">System Ready</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/gh/balacodeio/Vapi-Web-UMD@2.1.0/dist/2.1.0/vapi-web-bundle-2.1.0.min.js"></script>
+    
+    <script>
+        // Safely pull the Vapi class constructor from the window object
+        const VapiConstructor = window.Vapi || window.VapiClient?.Vapi;
+        const vapi = new VapiConstructor("6d7b4e1c-f5a8-4d9d-bbd3-9eb4fcde30cf");
+
+        const callBtn = document.getElementById('callBtn');
+        const statusPill = document.getElementById('statusPill');
+        let isConnected = false;
+
+        callBtn.addEventListener('click', async () => {
+            if (!isConnected) {
+                callBtn.disabled = true;
+                callBtn.textContent = "Opening Channel...";
+                statusPill.textContent = "Acquiring Microphone...";
+                statusPill.className = "status-pill loading";
+
+                try {
+                    await vapi.start("dc5ad4f4-c157-4745-878f-ba227be06401", {
+                        variableValues: {
+                            firstName: "Mark",
+                            lastName: "Jhon",
+                            address: "United States",
+                            budget: "Under ₱3M"
+                        }
+                    });
+                } catch (error) {
+                    console.error("Vapi initialization error:", error);
+                    resetButtonUI();
+                }
+            } else {
+                vapi.stop();
+            }
+        });
+
+        vapi.on('call-start', () => {
+            isConnected = true;
+            callBtn.disabled = false;
+            callBtn.textContent = "Disconnect Session";
+            callBtn.className = "action-btn active-call";
+            statusPill.textContent = "Agent Live • Start Speaking";
+            statusPill.className = "status-pill connected";
+        });
+
+        vapi.on('call-end', () => {
+            resetButtonUI();
+        });
+
+        vapi.on('error', (err) => {
+            console.error("Vapi Audio Engine Error:", err);
+            resetButtonUI();
+        });
+
+        function resetButtonUI() {
+            isConnected = false;
+            callBtn.disabled = false;
+            callBtn.textContent = "Connect to Agent";
+            callBtn.className = "action-btn";
+            statusPill.textContent = "Session Ended";
+            statusPill.className = "status-pill";
+        }
+    </script>
+</body>
+</html>

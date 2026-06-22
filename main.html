@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon Residences | Live AI Concierge</title>
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-surface: #131c2e;
+            --bg-input: #0f172a;
+            --accent: #0ea5e9;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #64748b;
+            --border: #1e293b;
+            --border-focus: #38bdf8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: var(--bg-surface);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 520px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: all 0.4s ease;
+        }
+
+        /* --- VIEW 1: FORM STYLES --- */
+        #formView { padding: 40px 32px; }
+
+        .brand-subtitle { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; margin-bottom: 6px; text-align: center; }
+        .main-title { font-size: 26px; font-weight: 700; text-align: center; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .header-desc { font-size: 14px; color: var(--text-muted); text-align: center; margin-bottom: 30px; }
+
+        .form-group { margin-bottom: 20px; }
+        .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        input, select, textarea {
+            width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; font-size: 15px;
+            background: var(--bg-input); color: var(--text-main); transition: all 0.2s ease; outline: none;
+        }
+
+        input::placeholder, textarea::placeholder { color: #334155; }
+        input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1); }
+
+        .phone-input-container { display: flex; gap: 10px; }
+        .country-code { width: 110px; font-weight: 600; }
+
+        .btn-submit {
+            width: 100%; background: var(--accent); color: white; border: none; padding: 16px; font-size: 16px;
+            font-weight: 600; border-radius: 12px; cursor: pointer; transition: all 0.2s ease; margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+        }
+        .btn-submit:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+        .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 20px; }
+
+        /* --- VIEW 2: ACTIVE CALL STYLES (HIDDEN AT START) --- */
+        #callView { display: none; padding: 50px 32px; text-align: center; }
+
+        .lead-badge {
+            background: rgba(14, 165, 233, 0.08); border: 1px solid rgba(14, 165, 233, 0.2); padding: 10px 18px;
+            border-radius: 20px; font-size: 13px; color: var(--accent); display: inline-block; margin-bottom: 25px; font-weight: 500;
+        }
+
+        .action-btn { width: 100%; background: var(--danger); color: white; border: none; padding: 16px 32px; font-size: 16px; font-weight: 600; border-radius: 12px; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2); }
+        .action-btn:hover { background: #dc2626; }
+
+        .status-pill { margin-top: 24px; font-size: 13px; font-weight: 500; padding: 10px 16px; border-radius: 30px; display: inline-flex; align-items: center; gap: 8px; background: rgba(30, 41, 59, 0.5); color: var(--text-muted); border: 1px solid var(--border); }
+        .status-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 1.5s infinite; }
+        .status-pill.live::before { background: var(--success); animation: none; box-shadow: 0 0 8px var(--success); }
+
+        .btn-reset { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 10px 20px; border-radius: 8px; font-size: 13px; cursor: pointer; margin-top: 30px; transition: color 0.2s; }
+        .btn-reset:hover { color: white; background: rgba(255,255,255,0.02); }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- ================= VIEW 1: THE INQUIRY FORM ================= -->
+        <div id="formView">
+            <div class="brand-subtitle">VIP Portal</div>
+            <h1 class="main-title">Horizon Residences</h1>
+            <p class="header-desc">Register below to initiate an instant AI closer session configured to your exact criteria.</p>
+
+            <form id="leadForm" action="https://whenever-delouse-revenue.ngrok-free.dev/webhook-test/129a8873-717e-42fc-9799-ef4e493cf2ff" method="POST">
+                <div class="name-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phoneNumber">Mobile Number</label>
+                    <div class="phone-input-container">
+                        <select class="country-code" name="countryCode" id="countryCode">
+                            <option value="+1">+1 (US)</option>
+                            <option value="+63" selected>+63 (PH)</option>
+                            <option value="+44">+44 (UK)</option>
+                        </select>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="917 123 4567" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Current Location</label>
+                    <input type="text" id="address" name="address" placeholder="e.g. Makati City, Philippines" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Target Property Budget</label>
+                    <select id="budget" name="budget" required>
+                        <option value="Under ₱3M">Under ₱3,000,000 (Studio Units)</option>
+                        <option value="₱3M to ₱6M">₱3,000,000 - ₱6,000,000 (1-Bedroom)</option>
+                        <option value="₱6M to ₱10M">₱6,000,000 - ₱10,000,000 (2-Bedroom)</option>
+                        <option value="Above ₱10M">Above ₱10,000,000 (Penthouses)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">Initialize AI Agent</button>
+                <p class="footer-note">Secured by Vapi WebRTC Audio Infrastructure</p>
+            </form>
+        </div>
+
+        <!-- ================= VIEW 2: THE LIVE VOICE CONCIERGE ================= -->
+        <div id="callView">
+            <div class="brand-subtitle">Secure Audio Channel</div>
+            <h2 class="main-title">AI Closer Active</h2>
+            <p class="header-desc">Your microphone is open. Speak naturally to the assistant.</p>
+
+            <div class="lead-badge" id="clientSummaryBadge">
+                Client: <strong>Loading...</strong> | Tier: <strong>...</strong>
+            </div>
+            <br>
+
+            <button id="endCallBtn" class="action-btn">Disconnect Session</button>
+            <br>
+            <div id="statusPill" class="status-pill">Connecting WebRTC Trunks...</div>
+
+            <br>
+            <button id="startOverBtn" class="btn-reset">← Create New Test Lead</button>
+        </div>
+
+    </div>
+
+    <!-- Official Browser-Global UMD Vapi Bundle -->
+    <script src="https://cdn.jsdelivr.net/gh/balacodeio/Vapi-Web-UMD@2.1.0/dist/2.1.0/vapi-web-bundle-2.1.0.min.js"></script>
+
+    <script>
+        const VapiConstructor = window.Vapi || window.VapiClient?.Vapi;
+        const vapi = new VapiConstructor("6d7b4e1c-f5a8-4d9d-bbd3-9eb4fcde30cf"); // Your verified Vapi Public Key
+
+        // DOM Pointers
+        const formView = document.getElementById('formView');
+        const callView = document.getElementById('callView');
+        const leadForm = document.getElementById('leadForm');
+        const endCallBtn = document.getElementById('endCallBtn');
+        const statusPill = document.getElementById('statusPill');
+        const clientSummaryBadge = document.getElementById('clientSummaryBadge');
+        const startOverBtn = document.getElementById('startOverBtn');
+
+        let liveLeadData = {};
+
+        // 1. FORM SUBMISSION INTERCEPTOR
+        leadForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const submitBtn = this.querySelector('.btn-submit');
+            submitBtn.textContent = 'Securing Channel...';
+
+            // Harvest the exact inputs the user just typed
+            liveLeadData = {
+                firstName: document.getElementById('firstName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                budget: document.getElementById('budget').value
+            };
+
+            // Package the data for silent n8n background storage
+            const formDataObj = {};
+            new FormData(this).forEach((val, key) => formDataObj[key] = val);
+            formDataObj['fullPhoneNumber'] = formDataObj['countryCode'] + formDataObj['phoneNumber'].replace(/^0+/, '');
+
+            // Fire to n8n silently (We don't await this, we let it happen in the background!)
+            fetch(this.action, {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'ngrok-skip-browser-warning': 'true' 
+                },
+                body: JSON.stringify(formDataObj)
+            }).catch(err => console.log("n8n silent log note:", err));
+
+            // Update UI view 2 badge
+            clientSummaryBadge.innerHTML = `Lead: <strong>${liveLeadData.firstName} ${liveLeadData.lastName}</strong> &nbsp;|&nbsp; Range: <strong>${liveLeadData.budget}</strong>`;
+
+            // Morph the Viewports
+            formView.style.display = 'none';
+            callView.style.display = 'block';
+
+            // Launch AI voice immediately with the custom variables
+            startVapiSession();
+        });
+
+        // 2. VAPI SESSION TRIGGER
+        async function startVapiSession() {
+            try {
+                await vapi.start("dc5ad4f4-c157-4745-878f-ba227be06401", {
+                    variableValues: {
+                        firstName: liveLeadData.firstName,
+                        lastName: liveLeadData.lastName,
+                        address: liveLeadData.address,
+                        budget: liveLeadData.budget
+                    }
+                });
+            } catch (err) {
+                console.error("Vapi call launch failed:", err);
+                statusPill.textContent = "Microphone Error. Please check permissions.";
+            }
+        }
+
+        // 3. VAPI ENGINE EVENT LISTENERS
+        vapi.on('call-start', () => {
+            statusPill.textContent = `Channel Live • AI is talking to ${liveLeadData.firstName}`;
+            statusPill.className = "status-pill live";
+        });
+
+        vapi.on('call-end', () => {
+            statusPill.textContent = "Call wrapped up. Channel closed.";
+            statusPill.className = "status-pill";
+            endCallBtn.textContent = "Re-dial this Lead";
+            endCallBtn.style.background = "#0ea5e9";
+        });
+
+        // Hangup / Re-dial Toggle button
+        endCallBtn.addEventListener('click', () => {
+            if (statusPill.className.includes("live")) {
+                vapi.stop();
+            } else {
+                statusPill.textContent = "Re-opening WebRTC Trunks...";
+                endCallBtn.textContent = "Disconnect Session";
+                endCallBtn.style.background = "#ef4444";
+                startVapiSession();
+            }
+        });
+
+        // Reset demo back to clean form
+        startOverBtn.addEventListener('click', () => {
+            vapi.stop();
+            leadForm.reset();
+            leadForm.querySelector('.btn-submit').textContent = "Initialize AI Agent";
+            callView.style.display = 'none';
+            formView.style.display = 'block';
+            statusPill.className = "status-pill";
+            statusPill.textContent = "Connecting WebRTC Trunks...";
+        });
+    </script>
+</body>
+</html>

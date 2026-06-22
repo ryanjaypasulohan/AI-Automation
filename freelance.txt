@@ -1,0 +1,26 @@
+
+npx ngrok config add-authtoken 3FQulbBSp2meg9XrjeGhBohsW7w_5S2YbZXKjGwMPgVgtHkum
+
+
+
+Vapi private key: 11396f72-0844-4965-b55d-efbd71a982a5
+Vapi public key: 6d7b4e1c-f5a8-4d9d-bbd3-9eb4fcde30cf
+
+
+
+{
+  "phoneNumberId": "e46132da-a8a6-4b28-8148-6d4d30e3dd70",
+  "assistantId": "dc5ad4f4-c157-4745-878f-ba227be06401",
+  "customer": {
+    "number": "{{ $json.body.fullPhoneNumber }}",
+    "name": "{{ $json.body.firstName }}"
+  },
+  "assistantOverrides": {
+    "variableValues": {
+      "firstName": "{{ $json.body.firstName }}",
+      "lastName": "{{ $json.body.lastName }}",
+      "address": "{{ $json.body.address }}",
+      "budget": "{{ $json.body.budget }}"
+    }
+  }
+}
